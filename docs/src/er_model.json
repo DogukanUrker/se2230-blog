@@ -1,0 +1,294 @@
+{
+  "title": "Blogging platform: ER model",
+  "spacing": {
+    "rowGap": 95,
+    "colGap": 60,
+    "linkGap": 130,
+    "margin": 50,
+    "laneGap": 150,
+    "laneStep": 34
+  },
+  "classes": [
+    {
+      "name": "user",
+      "attributes": [
+        {
+          "text": "user_id",
+          "key": true
+        },
+        "username",
+        "email",
+        "password_hash",
+        "display_name",
+        "status",
+        "created_at"
+      ]
+    },
+    {
+      "name": "reader",
+      "attributes": [
+        "weekly_digest"
+      ]
+    },
+    {
+      "name": "author",
+      "attributes": [
+        "bio",
+        "website_url"
+      ]
+    },
+    {
+      "name": "administrator",
+      "attributes": [
+        "staff_title",
+        "appointed_on"
+      ]
+    },
+    {
+      "name": "post",
+      "attributes": [
+        {
+          "text": "post_id",
+          "key": true
+        },
+        "title",
+        "body",
+        "status",
+        "created_at",
+        "updated_at",
+        "published_at"
+      ]
+    },
+    {
+      "name": "category",
+      "attributes": [
+        {
+          "text": "category_id",
+          "key": true
+        },
+        "name",
+        "description"
+      ]
+    },
+    {
+      "name": "tag",
+      "attributes": [
+        {
+          "text": "tag_id",
+          "key": true
+        },
+        "name"
+      ]
+    },
+    {
+      "name": "comment",
+      "stereotype": "weak entity",
+      "attributes": [
+        {
+          "text": "comment_no",
+          "partialKey": true
+        },
+        "body",
+        "created_at"
+      ]
+    },
+    {
+      "name": "audit_log",
+      "attributes": [
+        {
+          "text": "log_id",
+          "key": true
+        },
+        "logged_at",
+        "action",
+        "post_id",
+        "comment_no",
+        "reason",
+        "snapshot",
+        "db_user"
+      ]
+    }
+  ],
+  "layout": [
+    [
+      "audit_log",
+      null,
+      "user",
+      null,
+      null
+    ],
+    [
+      "administrator",
+      "reader",
+      "author",
+      null,
+      null
+    ],
+    [
+      null,
+      "category",
+      "post",
+      null,
+      null
+    ],
+    [
+      null,
+      "tag",
+      "comment",
+      null,
+      null
+    ]
+  ],
+  "relations": [
+    {
+      "from": "administrator",
+      "to": "user",
+      "type": "generalization",
+      "name": "{disjoint, complete}",
+      "nameAt": 0.42
+    },
+    {
+      "from": "reader",
+      "to": "user",
+      "type": "generalization"
+    },
+    {
+      "from": "author",
+      "to": "user",
+      "type": "generalization"
+    },
+    {
+      "from": "user",
+      "to": "author",
+      "type": "association",
+      "arrow": false,
+      "fromLabel": "0..*",
+      "toLabel": "0..*",
+      "assocClass": {
+        "name": "follows",
+        "attributes": [
+          "followed_at"
+        ],
+        "dx": 95,
+        "dy": 0
+      }
+    },
+    {
+      "from": "author",
+      "to": "post",
+      "type": "association",
+      "arrow": false,
+      "name": "writes",
+      "fromLabel": "1",
+      "toLabel": "0..*"
+    },
+    {
+      "from": "post",
+      "to": "category",
+      "type": "association",
+      "arrow": false,
+      "name": "filed_in",
+      "fromLabel": "0..*",
+      "toLabel": "1"
+    },
+    {
+      "from": "post",
+      "to": "tag",
+      "type": "association",
+      "arrow": false,
+      "name": "tagged",
+      "fromLabel": "0..*",
+      "toLabel": "0..*"
+    },
+    {
+      "from": "post",
+      "to": "comment",
+      "type": "composition",
+      "name": "has",
+      "fromLabel": "1",
+      "toLabel": "0..*"
+    },
+    {
+      "from": "comment",
+      "to": "comment",
+      "type": "association",
+      "name": "reply_to",
+      "fromLabel": "parent 0..1",
+      "toLabel": "0..* reply"
+    },
+    {
+      "from": "reader",
+      "to": "category",
+      "type": "association",
+      "arrow": false,
+      "name": "prefers",
+      "fromLabel": "0..*",
+      "toLabel": "0..1"
+    },
+    {
+      "from": "audit_log",
+      "to": "administrator",
+      "type": "association",
+      "arrow": false,
+      "name": "performed_by",
+      "fromLabel": "0..*",
+      "toLabel": "0..1"
+    },
+    {
+      "from": "audit_log",
+      "to": "user",
+      "type": "association",
+      "arrow": false,
+      "name": "concerns",
+      "fromLabel": "0..*",
+      "toLabel": "1"
+    },
+    {
+      "from": "user",
+      "to": "post",
+      "type": "association",
+      "arrow": false,
+      "fromLabel": "0..*",
+      "toLabel": "0..*",
+      "assocClass": {
+        "name": "likes",
+        "attributes": [
+          "liked_at"
+        ],
+        "dx": 0,
+        "dy": -42,
+        "at": 0.82
+      },
+      "route": "right"
+    },
+    {
+      "from": "user",
+      "to": "post",
+      "type": "association",
+      "arrow": false,
+      "fromLabel": "0..*",
+      "toLabel": "0..*",
+      "assocClass": {
+        "name": "bookmarks",
+        "attributes": [
+          "saved_at"
+        ],
+        "dx": 0,
+        "dy": 42,
+        "at": 0.82
+      },
+      "route": "right"
+    },
+    {
+      "from": "user",
+      "to": "comment",
+      "type": "association",
+      "arrow": false,
+      "name": "written_by",
+      "fromLabel": "1",
+      "toLabel": "0..*",
+      "route": "right",
+      "nameAt": 0.08
+    }
+  ]
+}
