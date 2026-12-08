@@ -1,0 +1,10 @@
+# secrets and local files
+app/.env
+.env
+.venv/
+__pycache__/
+*.pyc
+# private demo notes, not part of the hand-in
+docs/study_notes.md
+# build leftovers
+.DS_Store
