@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1350" viewBox="0 0 2000 1350">
+<rect width="2000" height="1350" fill="#ffffff"/>
+<text x="40" y="52" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" text-anchor="start" font-weight="700" fill="#16140d" >Blogging platform (project 9.1): entity-relationship diagram</text>
+<text x="40" y="80" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >SE 2230 Database Systems · Doğukan Mete Ürker · 24070006082 · Section 2</text>
+<polyline points="300,230 530,230" fill="none" stroke="#16140d" stroke-width="7"/>
+<polyline points="300,230 530,230" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="530,230 760,230" fill="none" stroke="#16140d" stroke-width="2"/>
+<polygon points="760,230 745.0,237.5 745.0,222.5" fill="#16140d" stroke="#16140d" stroke-width="2"/>
+<polygon points="460.0,230 530,195.0 600.0,230 530,265.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="530" y="236" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >concerns</text>
+<polyline points="120,372 120,510" fill="none" stroke="#16140d" stroke-width="2"/>
+<polyline points="120,510 120,650" fill="none" stroke="#16140d" stroke-width="2"/>
+<polygon points="120,650 112.5,635.0 127.5,635.0" fill="#16140d" stroke="#16140d" stroke-width="2"/>
+<polygon points="45.0,510 120,475.0 195.0,510 120,545.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="120" y="516" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >performed_by</text>
+<polyline points="1760,1080 1900,1080 1900,650" fill="none" stroke="#16140d" stroke-width="7"/>
+<polyline points="1760,1080 1900,1080 1900,650" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="1900,650 1900,145 1000,145" fill="none" stroke="#16140d" stroke-width="2"/>
+<polygon points="1000,145 1015.0,137.5 1015.0,152.5" fill="#16140d" stroke="#16140d" stroke-width="2"/>
+<polygon points="1830.0,650 1900,615.0 1970.0,650 1900,685.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="1900" y="656" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >written_by</text>
+<polyline points="1000,250 1600,250 1600,570" fill="none" stroke="#16140d" stroke-width="2"/>
+<line x1="1200" y1="196" x2="1200" y2="215" stroke="#16140d" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="1150" y="168" width="100" height="28" fill="#ffffff" stroke="#16140d" stroke-width="1.6"/>
+<text x="1200.0" y="188" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >liked_at</text>
+<polygon points="1130.0,250 1200,215.0 1270.0,250 1200,285.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="1200" y="256" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >likes</text>
+<polyline points="1000,318 1480,318 1480,570" fill="none" stroke="#16140d" stroke-width="2"/>
+<line x1="1380" y1="353" x2="1380" y2="378" stroke="#16140d" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="1330" y="378" width="100" height="28" fill="#ffffff" stroke="#16140d" stroke-width="1.6"/>
+<text x="1380.0" y="398" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >saved_at</text>
+<polygon points="1310.0,318 1380,283.0 1450.0,318 1380,353.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="1380" y="324" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >bookmarks</text>
+<polyline points="980,346 980,650" fill="none" stroke="#16140d" stroke-width="2"/>
+<line x1="1050" y1="490" x2="1080" y2="490" stroke="#16140d" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="1080" y="476" width="120" height="28" fill="#ffffff" stroke="#16140d" stroke-width="1.6"/>
+<text x="1140.0" y="496" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >followed_at</text>
+<polygon points="910.0,490 980,455.0 1050.0,490 980,525.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="980" y="496" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >follows</text>
+<polyline points="240,650 240,585 930,585 930,650" fill="none" stroke="#16140d" stroke-width="2"/>
+<polyline points="540,650 540,585" fill="none" stroke="#16140d" stroke-width="2"/>
+<polyline points="840,585 840,362" fill="none" stroke="#16140d" stroke-width="2"/>
+<polygon points="840,346 851.0,368.0 829.0,368.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="856" y="430" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" font-style="italic">total</text>
+<text x="856" y="452" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" font-style="italic">disjoint</text>
+<polyline points="1280,698 1140,698" fill="none" stroke="#16140d" stroke-width="2"/>
+<polygon points="1140,698 1155.0,690.5 1155.0,705.5" fill="#16140d" stroke="#16140d" stroke-width="2"/>
+<polyline points="1280,698 1420,698" fill="none" stroke="#16140d" stroke-width="7"/>
+<polyline points="1280,698 1420,698" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polygon points="1210.0,698 1280,663.0 1350.0,698 1280,733.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="1280" y="704" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >writes</text>
+<polyline points="1420,780 800,780 800,970" fill="none" stroke="#16140d" stroke-width="7"/>
+<polyline points="1420,780 800,780 800,970" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="800,970 800,1180 660,1180" fill="none" stroke="#16140d" stroke-width="2"/>
+<polygon points="660,1180 675.0,1172.5 675.0,1187.5" fill="#16140d" stroke="#16140d" stroke-width="2"/>
+<polygon points="730.0,970 800,935.0 870.0,970 800,1005.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="800" y="976" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >filed_in</text>
+<polyline points="1460,796 1460,1070 1280,1070" fill="none" stroke="#16140d" stroke-width="2"/>
+<polygon points="1390.0,880 1460,845.0 1530.0,880 1460,915.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="1460" y="886" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >tagged</text>
+<polyline points="1640,1020 1640,920" fill="none" stroke="#16140d" stroke-width="7"/>
+<polyline points="1640,1020 1640,920" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="1640,920 1640,796" fill="none" stroke="#16140d" stroke-width="2"/>
+<polygon points="1640,796 1647.5,811.0 1632.5,811.0" fill="#16140d" stroke="#16140d" stroke-width="2"/>
+<polygon points="1571.0,920 1640,882.0 1709.0,920 1640,958.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<polygon points="1580.0,920 1640,888.0 1700.0,920 1640,952.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="1640" y="926" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >has</text>
+<polyline points="1560,1148 1560,1262 1575,1262" fill="none" stroke="#16140d" stroke-width="2"/>
+<polyline points="1705,1262 1720,1262 1720,1149" fill="none" stroke="#16140d" stroke-width="2"/>
+<polygon points="1720,1149 1727.5,1164.0 1712.5,1164.0" fill="#16140d" stroke="#16140d" stroke-width="2"/>
+<polygon points="1575.0,1262 1640,1227.0 1705.0,1262 1640,1297.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="1640" y="1268" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >reply_to</text>
+<text x="1524" y="1210" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="400" fill="#16140d" font-style="italic">reply</text>
+<text x="1758" y="1210" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="400" fill="#16140d" font-style="italic">parent</text>
+<polyline points="540,720 540,910" fill="none" stroke="#16140d" stroke-width="2"/>
+<polyline points="540,910 540,1130" fill="none" stroke="#16140d" stroke-width="2"/>
+<polygon points="540,1130 532.5,1115.0 547.5,1115.0" fill="#16140d" stroke="#16140d" stroke-width="2"/>
+<polygon points="470.0,910 540,875.0 610.0,910 540,945.0" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<text x="540" y="916" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#16140d" >prefers</text>
+<rect x="60" y="120" width="240" height="252" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<rect x="60" y="120" width="240" height="34" fill="#e9e6dd" stroke="#16140d" stroke-width="2"/>
+<text x="180.0" y="144" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#16140d" >audit_log</text>
+<text x="74" y="176" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >log_id</text>
+<line x1="74" y1="180" x2="125.6" y2="180" stroke="#16140d" stroke-width="1.4"/>
+<text x="74" y="202" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >logged_at</text>
+<text x="74" y="228" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >action</text>
+<text x="74" y="254" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >post_id</text>
+<text x="74" y="280" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >comment_no</text>
+<text x="74" y="306" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >reason</text>
+<text x="74" y="332" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >snapshot</text>
+<text x="74" y="358" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >db_user</text>
+<rect x="760" y="120" width="240" height="226" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<rect x="760" y="120" width="240" height="34" fill="#e9e6dd" stroke="#16140d" stroke-width="2"/>
+<text x="880.0" y="144" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#16140d" >user</text>
+<text x="774" y="176" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >user_id</text>
+<line x1="774" y1="180" x2="834.2" y2="180" stroke="#16140d" stroke-width="1.4"/>
+<text x="774" y="202" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >username</text>
+<text x="774" y="228" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >email</text>
+<text x="774" y="254" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >password_hash</text>
+<text x="774" y="280" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >display_name</text>
+<text x="774" y="306" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >status</text>
+<text x="774" y="332" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >created_at</text>
+<rect x="60" y="650" width="240" height="96" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<rect x="60" y="650" width="240" height="34" fill="#e9e6dd" stroke="#16140d" stroke-width="2"/>
+<text x="180.0" y="674" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#16140d" >administrator</text>
+<text x="74" y="706" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >staff_title</text>
+<text x="74" y="732" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >appointed_on</text>
+<rect x="420" y="650" width="240" height="70" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<rect x="420" y="650" width="240" height="34" fill="#e9e6dd" stroke="#16140d" stroke-width="2"/>
+<text x="540.0" y="674" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#16140d" >reader</text>
+<text x="434" y="706" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >weekly_digest</text>
+<rect x="900" y="650" width="240" height="96" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<rect x="900" y="650" width="240" height="34" fill="#e9e6dd" stroke="#16140d" stroke-width="2"/>
+<text x="1020.0" y="674" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#16140d" >author</text>
+<text x="914" y="706" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >bio</text>
+<text x="914" y="732" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >website_url</text>
+<rect x="1420" y="570" width="240" height="226" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<rect x="1420" y="570" width="240" height="34" fill="#e9e6dd" stroke="#16140d" stroke-width="2"/>
+<text x="1540.0" y="594" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#16140d" >post</text>
+<text x="1434" y="626" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >post_id</text>
+<line x1="1434" y1="630" x2="1494.2" y2="630" stroke="#16140d" stroke-width="1.4"/>
+<text x="1434" y="652" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >title</text>
+<text x="1434" y="678" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >body</text>
+<text x="1434" y="704" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >status</text>
+<text x="1434" y="730" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >created_at</text>
+<text x="1434" y="756" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >updated_at</text>
+<text x="1434" y="782" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >published_at</text>
+<rect x="420" y="1130" width="240" height="122" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<rect x="420" y="1130" width="240" height="34" fill="#e9e6dd" stroke="#16140d" stroke-width="2"/>
+<text x="540.0" y="1154" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#16140d" >category</text>
+<text x="434" y="1186" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >category_id</text>
+<line x1="434" y1="1190" x2="528.6" y2="1190" stroke="#16140d" stroke-width="1.4"/>
+<text x="434" y="1212" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >name</text>
+<text x="434" y="1238" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >description</text>
+<rect x="1040" y="1020" width="240" height="96" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<rect x="1040" y="1020" width="240" height="34" fill="#e9e6dd" stroke="#16140d" stroke-width="2"/>
+<text x="1160.0" y="1044" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#16140d" >tag</text>
+<text x="1054" y="1076" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >tag_id</text>
+<line x1="1054" y1="1080" x2="1105.6" y2="1080" stroke="#16140d" stroke-width="1.4"/>
+<text x="1054" y="1102" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >name</text>
+<rect x="1514" y="1014" width="252" height="134" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<rect x="1520" y="1020" width="240" height="122" fill="#ffffff" stroke="#16140d" stroke-width="2"/>
+<rect x="1520" y="1020" width="240" height="34" fill="#e9e6dd" stroke="#16140d" stroke-width="2"/>
+<text x="1640.0" y="1044" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#16140d" >comment</text>
+<text x="1534" y="1076" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >comment_no</text>
+<line x1="1534" y1="1080" x2="1620.0" y2="1080" stroke="#16140d" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1534" y="1102" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >body</text>
+<text x="1534" y="1128" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#16140d" >created_at</text>
+<rect x="40" y="890" width="350" height="420" fill="#ffffff" stroke="#16140d" stroke-width="1.2"/>
+<text x="56" y="920" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="700" fill="#16140d" >Notation (Silberschatz, 7th edition)</text>
+<text x="56" y="952" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >entity set: box, primary key underlined</text>
+<text x="56" y="979" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >weak entity set: double box,</text>
+<text x="56" y="1006" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >&#160;&#160;&#160;&#160;discriminator&#160;with&#160;dashed&#160;underline</text>
+<text x="56" y="1033" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >relationship set: diamond</text>
+<text x="56" y="1060" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >identifying relationship: double diamond</text>
+<text x="56" y="1087" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >arrow: at most one (the "one" side)</text>
+<text x="56" y="1114" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >plain line: many</text>
+<text x="56" y="1141" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >double line: total participation</text>
+<text x="56" y="1168" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >&#160;&#160;&#160;&#160;(every&#160;entity&#160;takes&#160;part)</text>
+<text x="56" y="1195" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >dashed line to a box: attribute</text>
+<text x="56" y="1222" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >&#160;&#160;&#160;&#160;of&#160;the&#160;relationship</text>
+<text x="56" y="1249" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >hollow arrow: specialization (ISA);</text>
+<text x="56" y="1276" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="400" fill="#16140d" >&#160;&#160;&#160;&#160;one&#160;shared&#160;arrow&#160;=&#160;disjoint</text>
+</svg>
