@@ -1,0 +1,24 @@
+mysql> INSERT INTO user_account (username, email, password_hash, display_name, role) VALUES ('ece_turan', 'new@example.com', 'x', 'Copy', 'reader');
+
+ERROR 1062 (23000) at line 1: Duplicate entry 'ece_turan' for key 'user_account.uq_user_username'
+mysql> INSERT INTO user_account (username, email, password_hash, display_name, role) VALUES ('Bad Name', 'bad@example.com', 'x', 'Bad', 'reader');
+
+ERROR 3819 (HY000) at line 2: Check constraint 'ck_user_username' is violated.
+mysql> INSERT INTO post (author_id, category_id, title, body) VALUES (29, 1, 'A reader can not be an author', 'text');
+
+ERROR 1452 (23000) at line 3: Cannot add or update a child row: a foreign key constraint fails (`se2230_blog`.`post`, CONSTRAINT `fk_post_author` FOREIGN KEY (`author_id`) REFERENCES `author` (`user_id`))
+mysql> UPDATE post SET status = 'published' WHERE post_id = 35;
+
+ERROR 3819 (HY000) at line 4: Check constraint 'ck_post_published' is violated.
+mysql> INSERT INTO follows (follower_id, author_id) VALUES (5, 5);
+
+ERROR 3819 (HY000) at line 5: Check constraint 'ck_follows_not_self' is violated.
+mysql> UPDATE user_account SET status = 'suspended' WHERE user_id = 1;
+
+ERROR 3819 (HY000) at line 6: Check constraint 'ck_user_admin_active' is violated.
+mysql> INSERT INTO post_comment (post_id, comment_no, user_id, parent_comment_no, body) VALUES (2, 90, 29, 95, 'a reply must be newer than its parent');
+
+ERROR 3819 (HY000) at line 7: Check constraint 'ck_comment_parent' is violated.
+mysql> DELETE FROM post WHERE post_id = 2;
+
+ERROR 1451 (23000) at line 8: Cannot delete or update a parent row: a foreign key constraint fails (`se2230_blog`.`bookmark`, CONSTRAINT `fk_bookmark_post` FOREIGN KEY (`post_id`) REFERENCES `post` (`post_id`))

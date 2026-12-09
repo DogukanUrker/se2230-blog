@@ -1,0 +1,28 @@
+mysql> SELECT table_name,
+    ->        SUM(constraint_type = 'PRIMARY KEY') AS primary_key,
+    ->        SUM(constraint_type = 'FOREIGN KEY') AS foreign_keys,
+    ->        SUM(constraint_type = 'UNIQUE')      AS unique_keys,
+    ->        SUM(constraint_type = 'CHECK')       AS checks
+    -> FROM information_schema.table_constraints
+    -> WHERE constraint_schema = 'se2230_blog'
+    -> GROUP BY table_name WITH ROLLUP;
+
++---------------+-------------+--------------+-------------+--------+
+| TABLE_NAME    | primary_key | foreign_keys | unique_keys | checks |
++---------------+-------------+--------------+-------------+--------+
+| administrator |           1 |            1 |           0 |      0 |
+| audit_log     |           1 |            2 |           0 |      2 |
+| author        |           1 |            1 |           0 |      1 |
+| bookmark      |           1 |            2 |           0 |      0 |
+| category      |           1 |            0 |           1 |      0 |
+| follows       |           1 |            2 |           0 |      1 |
+| post          |           1 |            2 |           1 |      3 |
+| post_comment  |           1 |            3 |           0 |      3 |
+| post_like     |           1 |            2 |           0 |      0 |
+| post_tag      |           1 |            2 |           0 |      0 |
+| reader        |           1 |            2 |           0 |      0 |
+| tag           |           1 |            0 |           1 |      1 |
+| user_account  |           1 |            0 |           2 |      3 |
+| NULL          |          13 |           19 |           5 |     14 |
++---------------+-------------+--------------+-------------+--------+
+14 rows in set

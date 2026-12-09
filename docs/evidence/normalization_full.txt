@@ -1,0 +1,49 @@
+mysql> SELECT 'F1' AS fd, COUNT(*) AS violations FROM (
+    ->   SELECT post_id FROM blog_sheet GROUP BY post_id
+    ->   HAVING COUNT(DISTINCT post_title, author_username, category_name) > 1) v
+    -> UNION ALL
+    -> SELECT 'F2', COUNT(*) FROM (
+    ->   SELECT author_username FROM blog_sheet GROUP BY author_username
+    ->   HAVING COUNT(DISTINCT author_email) > 1) v
+    -> UNION ALL
+    -> SELECT 'F3', COUNT(*) FROM (
+    ->   SELECT author_email FROM blog_sheet GROUP BY author_email
+    ->   HAVING COUNT(DISTINCT author_username) > 1) v
+    -> UNION ALL
+    -> SELECT 'F4', COUNT(*) FROM (
+    ->   SELECT category_name FROM blog_sheet GROUP BY category_name
+    ->   HAVING COUNT(DISTINCT category_desc) > 1) v;
+
++----+------------+
+| fd | violations |
++----+------------+
+| F1 |          0 |
+| F2 |          0 |
+| F3 |          0 |
+| F4 |          0 |
++----+------------+
+4 rows in set
+
+mysql> SELECT 'sheet_author' AS table_name, COUNT(*) AS row_count FROM sheet_author
+    -> UNION ALL SELECT 'sheet_category', COUNT(*) FROM sheet_category
+    -> UNION ALL SELECT 'sheet_post', COUNT(*) FROM sheet_post
+    -> UNION ALL SELECT 'sheet_comment', COUNT(*) FROM sheet_comment;
+
++----------------+-----------+
+| table_name     | row_count |
++----------------+-----------+
+| sheet_author   |         3 |
+| sheet_category |         3 |
+| sheet_post     |         6 |
+| sheet_comment  |        24 |
++----------------+-----------+
+4 rows in set
+
+mysql> SELECT * FROM lossless_check;
+
++-----------+---------------+-----------+---------------+
+| flat_rows | rejoined_rows | rows_lost | rows_invented |
++-----------+---------------+-----------+---------------+
+|        24 |            24 |         0 |             0 |
++-----------+---------------+-----------+---------------+
+1 row in set

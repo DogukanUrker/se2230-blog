@@ -1,0 +1,32 @@
+mysql> SELECT 'user_account' AS table_name, COUNT(*) AS row_count FROM user_account
+    -> UNION ALL SELECT 'reader', COUNT(*) FROM reader
+    -> UNION ALL SELECT 'author', COUNT(*) FROM author
+    -> UNION ALL SELECT 'administrator', COUNT(*) FROM administrator
+    -> UNION ALL SELECT 'category', COUNT(*) FROM category
+    -> UNION ALL SELECT 'tag', COUNT(*) FROM tag
+    -> UNION ALL SELECT 'post', COUNT(*) FROM post
+    -> UNION ALL SELECT 'post_tag', COUNT(*) FROM post_tag
+    -> UNION ALL SELECT 'post_comment', COUNT(*) FROM post_comment
+    -> UNION ALL SELECT 'follows', COUNT(*) FROM follows
+    -> UNION ALL SELECT 'post_like', COUNT(*) FROM post_like
+    -> UNION ALL SELECT 'bookmark', COUNT(*) FROM bookmark
+    -> UNION ALL SELECT 'audit_log', COUNT(*) FROM audit_log;
+
++---------------+-----------+
+| table_name    | row_count |
++---------------+-----------+
+| user_account  |        60 |
+| reader        |        32 |
+| author        |        24 |
+| administrator |         4 |
+| category      |        20 |
+| tag           |        30 |
+| post          |        36 |
+| post_tag      |        78 |
+| post_comment  |       420 |
+| follows       |       205 |
+| post_like     |       599 |
+| bookmark      |       157 |
+| audit_log     |        24 |
++---------------+-----------+
+13 rows in set
