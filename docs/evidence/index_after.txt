@@ -1,0 +1,19 @@
+mysql> EXPLAIN SELECT post_id, COUNT(*) AS recent_likes
+    -> FROM post_like
+    -> WHERE liked_at >= '2026-11-10'
+    -> GROUP BY post_id\G
+
+*************************** 1. row ***************************
+           id: 1
+  select_type: SIMPLE
+        table: post_like
+   partitions: NULL
+         type: range
+possible_keys: PRIMARY,fk_like_post,idx_like_liked_at
+          key: idx_like_liked_at
+      key_len: 5
+          ref: NULL
+         rows: 87
+     filtered: 100.00
+        Extra: Using where; Using index; Using temporary
+1 row in set, 1 warning

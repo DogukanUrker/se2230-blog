@@ -1,0 +1,33 @@
++-----------------------------------------------------------------------+
+| Grants for blog_analyst@%                                             |
++-----------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `blog_analyst`@`%`                              |
+| GRANT SELECT ON `se2230_blog`.`v_author_stats` TO `blog_analyst`@`%`  |
+| GRANT SELECT ON `se2230_blog`.`v_post_overview` TO `blog_analyst`@`%` |
+| GRANT SELECT ON `se2230_blog`.`v_user_public` TO `blog_analyst`@`%`   |
+| GRANT `role_blog_analyst`@`%` TO `blog_analyst`@`%`                   |
++-----------------------------------------------------------------------+
++-----------------------------------------------------------------------------------------------------------+
+| Grants for blog_app@%                                                                                     |
++-----------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `blog_app`@`%`                                                                      |
+| GRANT SELECT, INSERT ON `se2230_blog`.`administrator` TO `blog_app`@`%`                                   |
+| GRANT SELECT ON `se2230_blog`.`audit_log` TO `blog_app`@`%`                                               |
+| GRANT SELECT, INSERT, UPDATE ON `se2230_blog`.`author` TO `blog_app`@`%`                                  |
+| GRANT SELECT, INSERT, DELETE ON `se2230_blog`.`bookmark` TO `blog_app`@`%`                                |
+| GRANT SELECT ON `se2230_blog`.`category` TO `blog_app`@`%`                                                |
+| GRANT SELECT, INSERT, DELETE ON `se2230_blog`.`follows` TO `blog_app`@`%`                                 |
+| GRANT SELECT, DELETE ON `se2230_blog`.`post_comment` TO `blog_app`@`%`                                    |
+| GRANT SELECT, INSERT, DELETE ON `se2230_blog`.`post_like` TO `blog_app`@`%`                               |
+| GRANT SELECT, INSERT, DELETE ON `se2230_blog`.`post_tag` TO `blog_app`@`%`                                |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `se2230_blog`.`post` TO `blog_app`@`%`                            |
+| GRANT SELECT, INSERT, UPDATE ON `se2230_blog`.`reader` TO `blog_app`@`%`                                  |
+| GRANT SELECT, INSERT ON `se2230_blog`.`tag` TO `blog_app`@`%`                                             |
+| GRANT SELECT, INSERT, UPDATE (`display_name`, `status`) ON `se2230_blog`.`user_account` TO `blog_app`@`%` |
+| GRANT SELECT ON `se2230_blog`.`v_author_stats` TO `blog_app`@`%`                                          |
+| GRANT SELECT ON `se2230_blog`.`v_post_overview` TO `blog_app`@`%`                                         |
+| GRANT SELECT ON `se2230_blog`.`v_user_public` TO `blog_app`@`%`                                           |
+| GRANT EXECUTE ON PROCEDURE `se2230_blog`.`sp_add_comment` TO `blog_app`@`%`                               |
+| GRANT EXECUTE ON FUNCTION `se2230_blog`.`fn_author_total_likes` TO `blog_app`@`%`                         |
+| GRANT `role_blog_app`@`%` TO `blog_app`@`%`                                                               |
++-----------------------------------------------------------------------------------------------------------+

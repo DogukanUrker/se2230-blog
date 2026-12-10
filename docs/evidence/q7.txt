@@ -1,0 +1,11 @@
++---------+------------------------------------------+-------+
+| post_id | title                                    | likes |
++---------+------------------------------------------+-------+
+|      14 | Surviving finals week at Yaşar           |    32 |
+|      29 | Self-hosting on a small home server      |    32 |
+|       2 | BCNF explained with a blog schema        |    27 |
+|      34 | Views: the cheapest security feature     |    27 |
+|      13 | SQL injection in 2026 is still a thing   |    25 |
+|      18 | Transactions and the day I lost 200 rows |    25 |
++---------+------------------------------------------+-------+
+6 rows in set

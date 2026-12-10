@@ -1,0 +1,11 @@
+mysql> SELECT username, fn_author_total_likes(user_id) AS total_likes
+    -> FROM user_account WHERE username IN ('ayse_yilmaz', 'can_demir', 'pelin_tekin');
+
++-------------+-------------+
+| username    | total_likes |
++-------------+-------------+
+| ayse_yilmaz |         124 |
+| can_demir   |          63 |
+| pelin_tekin |           0 |
++-------------+-------------+
+3 rows in set

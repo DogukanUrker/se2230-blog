@@ -1,0 +1,8 @@
++------------------+-----------------+
+| category         | published_posts |
++------------------+-----------------+
+| Databases        |               5 |
+| Machine Learning |               3 |
+| Web Development  |               3 |
++------------------+-----------------+
+3 rows in set

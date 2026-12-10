@@ -1,0 +1,12 @@
++---------+-------------------------------------------------+---------------+
+| post_id | title                                           | author        |
++---------+-------------------------------------------------+---------------+
+|       1 | Why every table needs a primary key             | Ayşe Yılmaz   |
+|       2 | BCNF explained with a blog schema               | Ayşe Yılmaz   |
+|       8 | Indexes are not magic                           | Ayşe Yılmaz   |
+|      12 | Parameterized queries, or how not to get hacked | Can Demir     |
+|      13 | SQL injection in 2026 is still a thing          | Onur Polat    |
+|      18 | Transactions and the day I lost 200 rows        | Ayşe Yılmaz   |
+| ...                                                                      |
++---------+-------------------------------------------------+---------------+
+9 rows in set

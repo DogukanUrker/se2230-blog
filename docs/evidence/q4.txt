@@ -1,0 +1,12 @@
++---------------+----------------+-----------------+
+| username      | display_name   | published_posts |
++---------------+----------------+-----------------+
+| ayse_yilmaz   | Ayşe Yılmaz    |               5 |
+| can_demir     | Can Demir      |               3 |
+| elif_kaya     | Elif Kaya      |               3 |
+| burak_sahin   | Burak Şahin    |               2 |
+| emre_celik    | Emre Çelik     |               2 |
+| zeynep_arslan | Zeynep Arslan  |               2 |
+| ...                                             |
++---------------+----------------+-----------------+
+24 rows in set

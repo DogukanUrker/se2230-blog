@@ -1,0 +1,45 @@
+mysql> SELECT (SELECT COUNT(*) FROM post_comment WHERE post_id = 10) AS comments, (SELECT COUNT(*) FROM audit_log) AS audit_rows;
+
++----------+------------+
+| comments | audit_rows |
++----------+------------+
+|       13 |         28 |
++----------+------------+
+1 row in set
+
+mysql> START TRANSACTION;
+
+Query OK, 0 rows affected
+
+mysql> SET @app_user_id = 2, @app_reason = 'Rollback demonstration';
+
+Query OK, 0 rows affected
+
+mysql> DELETE FROM post_comment WHERE post_id = 10 ORDER BY comment_no DESC;
+
+Query OK, 13 rows affected
+
+mysql> SELECT (SELECT COUNT(*) FROM post_comment WHERE post_id = 10) AS comments, (SELECT COUNT(*) FROM audit_log) AS audit_rows;
+
++----------+------------+
+| comments | audit_rows |
++----------+------------+
+|        0 |         41 |
++----------+------------+
+1 row in set
+
+mysql> DELETE FROM post WHERE post_id = 10;
+
+ERROR 1451 (23000) at line 6: Cannot delete or update a parent row: a foreign key constraint fails (`se2230_blog`.`bookmark`, CONSTRAINT `fk_bookmark_post` FOREIGN KEY (`post_id`) REFERENCES `post` (`post_id`))
+mysql> ROLLBACK;
+
+Query OK, 0 rows affected
+
+mysql> SELECT (SELECT COUNT(*) FROM post_comment WHERE post_id = 10) AS comments, (SELECT COUNT(*) FROM audit_log) AS audit_rows;
+
++----------+------------+
+| comments | audit_rows |
++----------+------------+
+|       13 |         28 |
++----------+------------+
+1 row in set

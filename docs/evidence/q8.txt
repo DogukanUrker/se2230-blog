@@ -1,0 +1,12 @@
++---------+---------------+
+| user_id | username      |
++---------+---------------+
+|      58 | ali_riza_tunc |
+|      19 | alp_gunes     |
+|      34 | arda_simsek   |
+|       5 | ayse_yilmaz   |
+|      17 | baris_ozkan   |
+|      38 | berk_ozturk   |
+| ...                    |
++---------+---------------+
+23 rows in set

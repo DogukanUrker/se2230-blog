@@ -1,0 +1,11 @@
+mysql> SELECT * FROM v_user_public WHERE user_id IN (1, 5, 29, 46);
+
++---------+--------------+-----------------+--------+-----------+---------------------+
+| user_id | username     | display_name    | role   | status    | created_at          |
++---------+--------------+-----------------+--------+-----------+---------------------+
+|       1 | dogukan      | Doğukan Ürker   | admin  | active    | 2026-01-09 16:24:00 |
+|       5 | ayse_yilmaz  | Ayşe Yılmaz     | author | active    | 2026-01-25 15:22:00 |
+|      29 | ece_turan    | Ece Turan       | reader | active    | 2026-05-01 10:39:00 |
+|      46 | mustafa_eren | Mustafa Eren    | reader | suspended | 2026-07-08 15:07:00 |
++---------+--------------+-----------------+--------+-----------+---------------------+
+4 rows in set

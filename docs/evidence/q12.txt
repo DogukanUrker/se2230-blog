@@ -1,0 +1,12 @@
++------------+----------+-------+------------------------------------------------------------------+
+| comment_no | reply_to | depth | thread_line                                                      |
++------------+----------+-------+------------------------------------------------------------------+
+|          1 |     NULL |     0 | buse_aydin: Finally someone said it.                             |
+|          3 |        1 |     1 |     dogukan: Fair enough.                                        |
+|          2 |     NULL |     0 | james_carter: Could you write a follow-up with a longer example? |
+|         13 |        2 |     1 |     ayse_yilmaz: Exactly this.                                   |
+|         14 |       13 |     2 |         pelin_tekin: Exactly this.                               |
+|          4 |     NULL |     0 | nisa_ates: Finally someone said it.                              |
+| ...                                                                                             |
++------------+----------+-------+------------------------------------------------------------------+
+16 rows in set

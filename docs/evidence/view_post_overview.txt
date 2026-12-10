@@ -1,0 +1,13 @@
+mysql> SELECT post_id, title, author_name, category_name, like_count, comment_count
+    -> FROM v_post_overview ORDER BY like_count DESC LIMIT 5;
+
++---------+----------------------------------------+---------------+---------------+------------+---------------+
+| post_id | title                                  | author_name   | category_name | like_count | comment_count |
++---------+----------------------------------------+---------------+---------------+------------+---------------+
+|      14 | Surviving finals week at Yaşar         | İrem Doğan    | Student Life  |         32 |            18 |
+|      29 | Self-hosting on a small home server    | Burak Şahin   | DevOps        |         32 |            11 |
+|       2 | BCNF explained with a blog schema      | Ayşe Yılmaz   | Databases     |         27 |            16 |
+|      34 | Views: the cheapest security feature   | Ayşe Yılmaz   | Databases     |         27 |             8 |
+|      13 | SQL injection in 2026 is still a thing | Onur Polat    | Security      |         25 |            15 |
++---------+----------------------------------------+---------------+---------------+------------+---------------+
+5 rows in set

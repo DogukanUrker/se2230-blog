@@ -1,0 +1,26 @@
+mysql> CALL sp_add_comment(27, 29, NULL, 'First comment on this post.', @no);
+
+Query OK, 0 rows affected
+
+mysql> SELECT @no AS new_comment_no;
+
++----------------+
+| new_comment_no |
++----------------+
+|              1 |
++----------------+
+1 row in set
+
+mysql> CALL sp_add_comment(27, 5, @no, 'And a reply to it.', @no2);
+
+Query OK, 0 rows affected
+
+mysql> SELECT post_id, comment_no, user_id, parent_comment_no, body FROM post_comment WHERE post_id = 27;
+
++---------+------------+---------+-------------------+-----------------------------+
+| post_id | comment_no | user_id | parent_comment_no | body                        |
++---------+------------+---------+-------------------+-----------------------------+
+|      27 |          1 |      29 |              NULL | First comment on this post. |
+|      27 |          2 |       5 |                 1 | And a reply to it.          |
++---------+------------+---------+-------------------+-----------------------------+
+2 rows in set

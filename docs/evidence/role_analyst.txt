@@ -1,0 +1,57 @@
+mysql> SELECT CURRENT_USER() AS logged_in_as, CURRENT_ROLE() AS active_role;
+
++----------------+-------------------------+
+| logged_in_as   | active_role             |
++----------------+-------------------------+
+| blog_analyst@% | `role_blog_analyst`@`%` |
++----------------+-------------------------+
+1 row in set
+
+mysql> SELECT author_id, display_name, published_posts, followers, total_likes FROM v_author_stats ORDER BY total_likes DESC LIMIT 3;
+
++-----------+---------------+-----------------+-----------+-------------+
+| author_id | display_name  | published_posts | followers | total_likes |
++-----------+---------------+-----------------+-----------+-------------+
+|         5 | Ayşe Yılmaz   |               5 |         8 |         124 |
+|         7 | Elif Kaya     |               3 |         9 |          66 |
+|         6 | Can Demir     |               3 |         8 |          63 |
++-----------+---------------+-----------------+-----------+-------------+
+3 rows in set
+
+mysql> SELECT user_id, username, role, status FROM v_user_public LIMIT 3;
+
++---------+-------------+-------+--------+
+| user_id | username    | role  | status |
++---------+-------------+-------+--------+
+|       1 | dogukan     | admin | active |
+|       2 | selin_aydin | admin | active |
+|       3 | kerem_tan   | admin | active |
++---------+-------------+-------+--------+
+3 rows in set
+
+mysql> SELECT post_id, title, like_count FROM v_post_overview ORDER BY like_count DESC LIMIT 3;
+
++---------+--------------------------------------+------------+
+| post_id | title                                | like_count |
++---------+--------------------------------------+------------+
+|      29 | Self-hosting on a small home server  |         32 |
+|      14 | Surviving finals week at Yaşar       |         32 |
+|      34 | Views: the cheapest security feature |         27 |
++---------+--------------------------------------+------------+
+3 rows in set
+
+mysql> SELECT username, email, password_hash FROM user_account LIMIT 3;
+
+ERROR 1142 (42000) at line 13: SELECT command denied to user 'blog_analyst'@'localhost' for table 'user_account'
+mysql> SELECT * FROM audit_log LIMIT 3;
+
+ERROR 1142 (42000) at line 14: SELECT command denied to user 'blog_analyst'@'localhost' for table 'audit_log'
+mysql> UPDATE v_user_public SET display_name = 'x' WHERE user_id = 1;
+
+ERROR 1142 (42000) at line 17: UPDATE command denied to user 'blog_analyst'@'localhost' for table 'v_user_public'
+mysql> DELETE FROM post WHERE post_id = 1;
+
+ERROR 1142 (42000) at line 18: DELETE command denied to user 'blog_analyst'@'localhost' for table 'post'
+mysql> CALL sp_add_comment(1, 29, NULL, 'not allowed', @n);
+
+ERROR 1370 (42000) at line 19: execute command denied to user 'blog_analyst'@'%' for routine 'se2230_blog.sp_add_comment'

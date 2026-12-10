@@ -1,0 +1,116 @@
+mysql> SELECT CURRENT_USER() AS logged_in_as, CURRENT_ROLE() AS active_role;
+
++--------------+---------------------+
+| logged_in_as | active_role         |
++--------------+---------------------+
+| blog_app@%   | `role_blog_app`@`%` |
++--------------+---------------------+
+1 row in set
+
+mysql> SELECT post_id, title, like_count FROM v_post_overview ORDER BY like_count DESC LIMIT 3;
+
++---------+--------------------------------------+------------+
+| post_id | title                                | like_count |
++---------+--------------------------------------+------------+
+|      29 | Self-hosting on a small home server  |         32 |
+|      14 | Surviving finals week at Yaşar       |         32 |
+|      34 | Views: the cheapest security feature |         27 |
++---------+--------------------------------------+------------+
+3 rows in set
+
+mysql> SELECT user_id, username, LEFT(password_hash, 20) AS hash_start FROM user_account WHERE username = 'ece_turan';
+
++---------+-----------+----------------------+
+| user_id | username  | hash_start           |
++---------+-----------+----------------------+
+|      29 | ece_turan | pbkdf2:sha256:100000 |
++---------+-----------+----------------------+
+1 row in set
+
+mysql> START TRANSACTION;
+
+Query OK, 0 rows affected
+
+mysql> INSERT INTO post_like (user_id, post_id) VALUES (60, 1);
+
+Query OK, 1 row affected
+
+mysql> SELECT ROW_COUNT() AS likes_inserted;
+
++----------------+
+| likes_inserted |
++----------------+
+|              1 |
++----------------+
+1 row in set
+
+mysql> ROLLBACK;
+
+Query OK, 0 rows affected
+
+mysql> UPDATE user_account SET display_name = 'Volkan E.' WHERE user_id = 60;
+
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE user_account SET display_name = 'Volkan Er' WHERE user_id = 60;
+
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> CALL sp_add_comment(27, 60, NULL, 'role test comment', @n);
+
+Query OK, 0 rows affected
+
+mysql> SELECT @n AS new_comment_no;
+
++----------------+
+| new_comment_no |
++----------------+
+|              1 |
++----------------+
+1 row in set
+
+mysql> UPDATE user_account SET password_hash = 'x' WHERE user_id = 60;
+
+ERROR 1143 (42000) at line 27: UPDATE command denied to user 'blog_app'@'localhost' for column 'password_hash' in table 'user_account'
+mysql> UPDATE user_account SET role = 'admin' WHERE user_id = 60;
+
+ERROR 1143 (42000) at line 28: UPDATE command denied to user 'blog_app'@'localhost' for column 'role' in table 'user_account'
+mysql> INSERT INTO post_comment (post_id, comment_no, user_id, body) VALUES (27, 99, 60, 'direct insert');
+
+ERROR 1142 (42000) at line 31: INSERT command denied to user 'blog_app'@'localhost' for table 'post_comment'
+mysql> UPDATE post_comment SET body = 'edited' WHERE post_id = 27 AND comment_no = 1;
+
+ERROR 1142 (42000) at line 32: UPDATE command denied to user 'blog_app'@'localhost' for table 'post_comment'
+mysql> INSERT INTO audit_log (action, target_user_id, reason, db_user) VALUES ('SUSPEND_USER', 60, 'forged row', 'x');
+
+ERROR 1142 (42000) at line 35: INSERT command denied to user 'blog_app'@'localhost' for table 'audit_log'
+mysql> DELETE FROM audit_log;
+
+ERROR 1142 (42000) at line 36: DELETE command denied to user 'blog_app'@'localhost' for table 'audit_log'
+mysql> DROP TABLE post_tag;
+
+ERROR 1142 (42000) at line 39: DROP command denied to user 'blog_app'@'localhost' for table 'post_tag'
+mysql> CREATE TABLE hack (id INT);
+
+ERROR 1142 (42000) at line 40: CREATE command denied to user 'blog_app'@'localhost' for table 'hack'
+mysql> SELECT user FROM mysql.user;
+
+ERROR 1142 (42000) at line 41: SELECT command denied to user 'blog_app'@'localhost' for table 'user'
+mysql> SET @app_user_id = 1, @app_reason = 'role test cleanup';
+
+Query OK, 0 rows affected
+
+mysql> DELETE FROM post_comment WHERE post_id = 27 AND comment_no = @n;
+
+Query OK, 1 row affected
+
+mysql> SELECT action, post_id, comment_no, reason, db_user FROM audit_log ORDER BY log_id DESC LIMIT 1;
+
++----------------+---------+------------+-------------------+--------------------+
+| action         | post_id | comment_no | reason            | db_user            |
++----------------+---------+------------+-------------------+--------------------+
+| REMOVE_COMMENT |      27 |          1 | role test cleanup | blog_app@localhost |
++----------------+---------+------------+-------------------+--------------------+
+1 row in set

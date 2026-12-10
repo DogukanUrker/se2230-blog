@@ -1,0 +1,12 @@
+mysql> SELECT user_id, username, role FROM user_account WHERE user_id = 29;
+
++---------+-----------+--------+
+| user_id | username  | role   |
++---------+-----------+--------+
+|      29 | ece_turan | reader |
++---------+-----------+--------+
+1 row in set
+
+mysql> INSERT INTO author (user_id, bio) VALUES (29, 'a reader who wants to be an author too');
+
+ERROR 1644 (45000) at line 2: Only a user with the role author can have an author row.

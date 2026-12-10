@@ -1,0 +1,24 @@
+mysql> SELECT user_id, username, status FROM user_account WHERE user_id = 46;
+
++---------+--------------+-----------+
+| user_id | username     | status    |
++---------+--------------+-----------+
+|      46 | mustafa_eren | suspended |
++---------+--------------+-----------+
+1 row in set
+
+mysql> CALL sp_add_comment(1, 46, NULL, 'I am suspended but I try anyway.', @n);
+
+ERROR 1644 (45000) at line 2: A suspended user cannot write comments.
+mysql> SELECT post_id, status FROM post WHERE post_id = 35;
+
++---------+--------+
+| post_id | status |
++---------+--------+
+|      35 | draft  |
++---------+--------+
+1 row in set
+
+mysql> CALL sp_add_comment(35, 29, NULL, 'A comment on a draft.', @n);
+
+ERROR 1644 (45000) at line 4: Comments are only allowed on published posts.

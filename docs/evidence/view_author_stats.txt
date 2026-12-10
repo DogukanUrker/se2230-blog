@@ -1,0 +1,12 @@
+mysql> SELECT * FROM v_author_stats ORDER BY total_likes DESC LIMIT 5;
+
++-----------+-------------+---------------+-----------------+-----------+-------------+----------------+
+| author_id | username    | display_name  | published_posts | followers | total_likes | total_comments |
++-----------+-------------+---------------+-----------------+-----------+-------------+----------------+
+|         5 | ayse_yilmaz | Ayşe Yılmaz   |               5 |         8 |         124 |             76 |
+|         7 | elif_kaya   | Elif Kaya     |               3 |         9 |          66 |             49 |
+|         6 | can_demir   | Can Demir     |               3 |         8 |          63 |             48 |
+|        10 | emre_celik  | Emre Çelik    |               2 |         7 |          44 |             29 |
+|         8 | burak_sahin | Burak Şahin   |               2 |        10 |          41 |             26 |
++-----------+-------------+---------------+-----------------+-----------+-------------+----------------+
+5 rows in set
