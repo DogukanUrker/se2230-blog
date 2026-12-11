@@ -1,0 +1,28 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro post_list(posts, ranked=False) %}
+  {% for p in posts %}
+    <article class="post-item">
+      <h3>{% if ranked %}<span class="rank">{{ loop.index }}</span>{% endif %}<a href="{{ url_for('posts.show', post_id=p.post_id) }}">{{ p.title }}</a></h3>
+      <div class="meta">
+        <a href="{{ url_for('stats.author', author_id=p.author_id) }}">{{ p.author_name }}</a>
+        · <a href="{{ url_for('posts.category', category_id=p.category_id) }}">{{ p.category_name | lower }}</a>
+        · {{ p.published_at | day }}
+        · {{ p.like_count }} likes · {{ p.comment_count }} comments
+      </div>
+      <p>{{ p.excerpt }}{% if p.excerpt | length >= 180 %}…{% endif %}</p>
+    </article>
+  {% else %}
+    <p class="note" style="margin-top:20px">no posts to show.</p>
+  {% endfor %}
+{% endmacro %}
+
+{% macro pager(page, has_next) %}
+  {% if page > 1 or has_next %}
+  <div class="pager">
+    <span>{% if page > 1 %}<a href="?{{ pager_query(page - 1) }}">← newer</a>{% endif %}</span>
+    <span class="dim">page {{ page }}</span>
+    <span>{% if has_next %}<a href="?{{ pager_query(page + 1) }}">older →</a>{% endif %}</span>
+  </div>
+  {% endif %}
+{% endmacro %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · defter{% endblock %}
+{% block content %}
+  <h1>{{ code }}</h1>
+  <p>{{ message }}. <a href="{{ url_for('posts.index') }}">back to the front page</a></p>
+{% endblock %}

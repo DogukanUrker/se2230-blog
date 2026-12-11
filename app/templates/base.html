@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}defter{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f1ea'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='%2316140d'%3Ed%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <a class="brand" href="{{ url_for('posts.index') }}">defter</a>
+    {% set here = request.endpoint or '' %}
+    <a href="{{ url_for('stats.top_posts') }}" class="{{ 'here' if here == 'stats.top_posts' }}">most liked</a>
+    <a href="{{ url_for('stats.authors') }}" class="{{ 'here' if here in ('stats.authors', 'stats.author') }}">authors</a>
+    {% if g.user %}
+      <a href="{{ url_for('social.feed') }}" class="{{ 'here' if here == 'social.feed' }}">feed</a>
+      <a href="{{ url_for('social.bookmarks') }}" class="{{ 'here' if here == 'social.bookmarks' }}">bookmarks</a>
+      {% if g.user.role == 'author' %}<a href="{{ url_for('posts.my_posts') }}" class="{{ 'here' if here in ('posts.my_posts', 'posts.edit') }}">write</a>{% endif %}
+      {% if g.user.role == 'admin' %}<a href="{{ url_for('admin.home') }}" class="{{ 'here' if here.startswith('admin.') }}">moderation</a>{% endif %}
+    {% endif %}
+    <span class="spacer"></span>
+    {% if g.user %}
+      <span class="who">
+        <a href="{{ url_for('auth.profile') }}" class="{{ 'here' if here == 'auth.profile' }}">{{ g.user.display_name }} ({{ g.user.role }})</a>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="link" type="submit">log out</button>
+        </form>
+      </span>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}" class="{{ 'here' if here == 'auth.login' }}">log in</a>
+      <a href="{{ url_for('auth.register') }}" class="{{ 'here' if here == 'auth.register' }}">register</a>
+    {% endif %}
+  </nav>
+
+  {% if g.user and g.user.status == 'suspended' %}
+    <p class="banner">your account is suspended by a moderator. you can read, but you can not write.</p>
+  {% endif %}
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ 'error' if category == 'error' else 'ok' }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer>defter · se 2230 database systems term project · mysql 8 + flask</footer>
+</body>
+</html>
