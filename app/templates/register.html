@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}register · defter{% endblock %}
+{% block content %}
+  <h1>register</h1>
+  <p class="note">choose reader if you want to read, follow and comment. choose author if you also want to write posts. administrators are created by another administrator.</p>
+  <form method="post" class="narrow">{{ csrf() }}
+    <label for="role">i am a</label>
+    <select id="role" name="role">
+      <option value="reader" {{ 'selected' if values.role != 'author' }}>reader</option>
+      <option value="author" {{ 'selected' if values.role == 'author' }}>author</option>
+    </select>
+    <label for="username">username (a-z, 0-9, _)</label>
+    <input type="text" id="username" name="username" value="{{ values.username or '' }}" maxlength="30" required>
+    <label for="display_name">display name</label>
+    <input type="text" id="display_name" name="display_name" value="{{ values.display_name or '' }}" maxlength="60" required>
+    <label for="email">email</label>
+    <input type="email" id="email" name="email" value="{{ values.email or '' }}" maxlength="120" required>
+    <label for="password">password (at least 8 characters)</label>
+    <input type="password" id="password" name="password" minlength="8" required>
+    <div class="form-row"><button type="submit">create account</button></div>
+  </form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}log in · defter{% endblock %}
+{% block content %}
+  <h1>log in</h1>
+  <form method="post" class="narrow">{{ csrf() }}
+    <label for="username">username</label>
+    <input type="text" id="username" name="username" required autofocus>
+    <label for="password">password</label>
+    <input type="password" id="password" name="password" required>
+    <div class="form-row"><button type="submit">log in</button>
+      <a class="meta" href="{{ url_for('auth.register') }}">no account yet? register</a></div>
+  </form>
+{% endblock %}

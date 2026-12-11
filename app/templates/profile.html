@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}profile · defter{% endblock %}
+{% block content %}
+  <h1>profile</h1>
+  <p class="note">@{{ g.user.username }} · {{ g.user.role }} · {{ g.user.status }}</p>
+  <form method="post" class="narrow">{{ csrf() }}
+    <label for="display_name">display name</label>
+    <input type="text" id="display_name" name="display_name" value="{{ g.user.display_name }}" maxlength="60" required>
+
+    {% if g.user.role == 'reader' %}
+      <label for="favorite_category_id">favourite category</label>
+      <select id="favorite_category_id" name="favorite_category_id">
+        <option value="">none</option>
+        {% for c in categories %}
+          <option value="{{ c.category_id }}" {{ 'selected' if c.category_id == details.favorite_category_id }}>{{ c.name | lower }}</option>
+        {% endfor %}
+      </select>
+      <label class="check"><input type="checkbox" name="weekly_digest" value="1" {{ 'checked' if details.weekly_digest }}> send me the weekly digest</label>
+    {% elif g.user.role == 'author' %}
+      <label for="bio">bio</label>
+      <textarea id="bio" name="bio" maxlength="500">{{ details.bio }}</textarea>
+      <label for="website_url">website (http:// or https://)</label>
+      <input type="text" id="website_url" name="website_url" value="{{ details.website_url or '' }}" maxlength="200">
+    {% else %}
+      <p class="note" style="margin-top:14px">{{ details.staff_title | lower }} since {{ details.appointed_on.strftime('%d %b %Y') }}</p>
+    {% endif %}
+    <div class="form-row"><button type="submit">save</button></div>
+  </form>
+{% endblock %}
