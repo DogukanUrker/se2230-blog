@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_list, pager %}
+{% block content %}
+  <h1>{% if q %}search{% else %}latest posts{% endif %}</h1>
+  <form class="search" method="get" action="{{ url_for('posts.index') }}">
+    <input type="search" name="q" value="{{ q }}" placeholder="search in titles and text" maxlength="100">
+    <button type="submit" class="quiet">search</button>
+  </form>
+  {% if q %}
+    <p class="note" style="margin-top:14px">{{ posts | length }}{% if has_next %}+{% endif %} result(s) on this page for “{{ q }}”. <a href="{{ url_for('posts.index') }}">clear</a></p>
+  {% else %}
+    <p class="inline-list">
+      {% for c in categories %}<a href="{{ url_for('posts.category', category_id=c.category_id) }}">{{ c.name | lower }} ({{ c.posts }})</a> {% endfor %}
+    </p>
+  {% endif %}
+  {{ post_list(posts) }}
+  {{ pager(page, has_next) }}
+{% endblock %}

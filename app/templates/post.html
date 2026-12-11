@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ post.title }} · defter{% endblock %}
+{% block content %}
+  <h1>{{ post.title }}</h1>
+  <div class="meta">
+    <a href="{{ url_for('stats.author', author_id=post.author_id) }}">{{ post.author_name }}</a>
+    · <a href="{{ url_for('posts.category', category_id=post.category_id) }}">{{ post.category_name | lower }}</a>
+    {% if post.status == 'published' %}· {{ post.published_at | day }}{% else %}· <strong>draft, not published</strong>{% endif %}
+    {% for t in tags %} · <a href="{{ url_for('posts.tag', name=t.name) }}">#{{ t.name }}</a>{% endfor %}
+  </div>
+
+  <div class="post-body">
+    {% for paragraph in post.body | paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+  </div>
+
+  <div class="actions">
+    {% if post.status == 'published' %}
+      {% if g.user %}
+        <form method="post" action="{{ url_for('social.like', post_id=post.post_id) }}">{{ csrf() }}
+          <button type="submit" class="{{ '' if liked else 'quiet' }}">{{ 'liked' if liked else 'like' }} · {{ like_count }}</button>
+        </form>
+        <form method="post" action="{{ url_for('social.bookmark', post_id=post.post_id) }}">{{ csrf() }}
+          <button type="submit" class="{{ '' if bookmarked else 'quiet' }}">{{ 'bookmarked' if bookmarked else 'bookmark' }}</button>
+        </form>
+      {% else %}
+        <span class="meta">{{ like_count }} likes · <a href="{{ url_for('auth.login', next=request.path) }}">log in</a> to like, bookmark or comment</span>
+      {% endif %}
+    {% endif %}
+    {% if is_owner %}<a class="button quiet" href="{{ url_for('posts.edit', post_id=post.post_id) }}">edit</a>{% endif %}
+    {% if is_admin %}<a class="button quiet" href="{{ url_for('admin.remove_post', post_id=post.post_id) }}">remove post</a>{% endif %}
+  </div>
+
+  {% if post.status == 'published' %}
+  <h2 id="comments">{{ comments | length }} comments</h2>
+  {% if g.user %}
+    <form method="post" action="{{ url_for('social.add_comment', post_id=post.post_id) }}">{{ csrf() }}
+      <label for="body">write a comment</label>
+      <textarea id="body" name="body" maxlength="1000" required></textarea>
+      <div class="form-row"><button type="submit">comment</button></div>
+    </form>
+    <br>
+  {% endif %}
+
+  {% for c in comments %}
+    <div class="comment" style="margin-left: {{ [c.depth, 6] | min * 26 }}px">
+      <div class="meta">
+        {% if c.role == 'author' %}<a href="{{ url_for('stats.author', author_id=c.user_id) }}">{{ c.display_name }}</a>{% else %}{{ c.display_name }}{% endif %}
+        · #{{ c.comment_no }}{% if c.parent_comment_no %} · reply to #{{ c.parent_comment_no }}{% endif %}
+        · {{ c.created_at | minute }}
+      </div>
+      <p class="body">{{ c.body }}</p>
+      {% if g.user %}
+      <details>
+        <summary><span class="act">reply</span>{% if is_admin %}<a class="act" href="{{ url_for('admin.remove_comment', post_id=post.post_id, comment_no=c.comment_no) }}">remove</a>{% endif %}</summary>
+        <form method="post" action="{{ url_for('social.add_comment', post_id=post.post_id) }}">{{ csrf() }}
+          <input type="hidden" name="parent_no" value="{{ c.comment_no }}">
+          <textarea name="body" maxlength="1000" required aria-label="reply to comment {{ c.comment_no }}"></textarea>
+          <div class="form-row"><button type="submit">reply to #{{ c.comment_no }}</button></div>
+        </form>
+      </details>
+      {% endif %}
+    </div>
+  {% endfor %}
+  {% endif %}
+{% endblock %}

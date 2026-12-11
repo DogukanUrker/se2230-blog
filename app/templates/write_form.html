@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}write · defter{% endblock %}
+{% block content %}
+  <h1>{{ 'edit post' if post else 'new post' }}</h1>
+  <form method="post">{{ csrf() }}
+    <label for="title">title</label>
+    <input type="text" id="title" name="title" value="{{ form.title }}" maxlength="150" required>
+    <label for="category_id">category</label>
+    <select id="category_id" name="category_id" required>
+      <option value="">choose one</option>
+      {% for c in categories %}
+        <option value="{{ c.category_id }}" {{ 'selected' if c.category_id == form.category_id }}>{{ c.name | lower }}</option>
+      {% endfor %}
+    </select>
+    <label for="tags">tags, separated by commas (new tags are created)</label>
+    <input type="text" id="tags" name="tags" value="{{ form.tags }}" placeholder="sql, mysql, tutorial">
+    <label for="body">text (an empty line starts a new paragraph)</label>
+    <textarea class="tall" id="body" name="body" required>{{ form.body }}</textarea>
+    <div class="form-row">
+      <button type="submit" name="action" value="save" class="quiet">{{ 'save changes' if post and post.status == 'published' else 'save draft' }}</button>
+      {% if not post or post.status == 'draft' %}<button type="submit" name="action" value="publish">publish</button>{% endif %}
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_list, pager %}
+{% block title %}{{ heading }} · defter{% endblock %}
+{% block content %}
+  <h1>{{ heading }}</h1>
+  <p class="note">{{ note }}</p>
+  {% if following is defined %}
+    <p class="inline-list">
+      {% for a in following %}<a href="{{ url_for('stats.author', author_id=a.user_id) }}">{{ a.display_name }} (since {{ a.followed_at | day }})</a> {% else %}you do not follow anyone yet. find authors on the <a href="{{ url_for('stats.authors') }}">authors</a> page.{% endfor %}
+    </p>
+  {% endif %}
+  {{ post_list(posts, ranked=ranked | default(False)) }}
+  {{ pager(page, has_next) }}
+{% endblock %}

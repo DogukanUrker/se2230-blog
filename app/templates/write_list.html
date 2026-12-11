@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}write · defter{% endblock %}
+{% block content %}
+  <h1>your posts</h1>
+  <div class="form-row"><a class="button" href="{{ url_for('posts.edit') }}">new post</a></div>
+  <table>
+    <tr><th>title</th><th>category</th><th>status</th><th class="num">likes</th><th class="num">comments</th><th></th></tr>
+    {% for p in posts %}
+    <tr>
+      <td><a href="{{ url_for('posts.show', post_id=p.post_id) }}">{{ p.title }}</a></td>
+      <td>{{ p.category_name | lower }}</td>
+      <td>{% if p.status == 'published' %}published {{ p.published_at | day }}{% else %}draft{% endif %}</td>
+      <td class="num">{{ p.like_count }}</td>
+      <td class="num">{{ p.comment_count }}</td>
+      <td>
+        <form method="post" action="{{ url_for('posts.unpublish', post_id=p.post_id) }}">{{ csrf() }}
+          <a class="button quiet" href="{{ url_for('posts.edit', post_id=p.post_id) }}">edit</a>
+          {% if p.status == 'published' %}<button class="quiet" type="submit">unpublish</button>{% endif %}
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="dim">you have not written anything yet.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}
