@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}moderation · defter{% endblock %}
+{% block content %}
+  <h1>moderation</h1>
+  <div class="stats">
+    <div><strong>{{ counts.users }}</strong>users</div>
+    <div><strong>{{ counts.suspended }}</strong>suspended</div>
+    <div><strong>{{ counts.posts }}</strong>posts</div>
+    <div><strong>{{ counts.comments }}</strong>comments</div>
+    <div><strong>{{ counts.audit_rows }}</strong>audit rows</div>
+  </div>
+  <p><a href="{{ url_for('admin.users') }}">users</a>: suspend or reactivate an account, create an administrator</p>
+  <p><a href="{{ url_for('admin.audit') }}">audit log</a>: every moderation action, written by database triggers</p>
+  <p class="note">to remove a post or a comment, open the post and use the remove links.</p>
+{% endblock %}

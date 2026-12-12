@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}remove comment · defter{% endblock %}
+{% block content %}
+  <h1>remove comment</h1>
+  <p>comment #{{ comment.comment_no }} by {{ comment.display_name }} on “<a href="{{ url_for('posts.show', post_id=comment.post_id) }}">{{ comment.title }}</a>”:</p>
+  <p class="post-body">{{ comment.body }}</p>
+  <p class="note">{% if replies %}this comment has {{ replies }} repl{{ 'y' if replies == 1 else 'ies' }} below it. they are removed with it, in the same transaction.{% else %}this comment has no replies.{% endif %}</p>
+  <form method="post" class="narrow">{{ csrf() }}
+    <label for="reason">reason (stored in the audit log)</label>
+    <input type="text" id="reason" name="reason" maxlength="255" required>
+    <div class="form-row"><button type="submit">remove comment</button>
+      <a class="meta" href="{{ url_for('posts.show', post_id=comment.post_id) }}">cancel</a></div>
+  </form>
+{% endblock %}

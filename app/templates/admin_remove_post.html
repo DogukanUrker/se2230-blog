@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}remove post · defter{% endblock %}
+{% block content %}
+  <h1>remove post</h1>
+  <p>“<a href="{{ url_for('posts.show', post_id=post.post_id) }}">{{ post.title }}</a>” by {{ post.author_name }} (post #{{ post.post_id }}, {{ post.status }})</p>
+  <div class="stats">
+    <div><strong>{{ counts.comments }}</strong>comments</div>
+    <div><strong>{{ counts.likes }}</strong>likes</div>
+    <div><strong>{{ counts.bookmarks }}</strong>bookmarks</div>
+    <div><strong>{{ counts.tags }}</strong>tags</div>
+  </div>
+  <p class="note">removing the post deletes all of these rows and the post in one transaction: either everything is deleted (commit) or nothing (rollback). every deleted comment and the post get a row in the audit log.</p>
+  <form method="post" class="narrow">{{ csrf() }}
+    <label for="reason">reason (stored in the audit log)</label>
+    <input type="text" id="reason" name="reason" maxlength="255" required>
+    <label class="check"><input type="checkbox" name="simulate_failure" value="1"> demo: simulate a failure after the comments are deleted, to show the rollback</label>
+    <div class="form-row"><button type="submit">remove post and comments</button>
+      <a class="meta" href="{{ url_for('posts.show', post_id=post.post_id) }}">cancel</a></div>
+  </form>
+{% endblock %}

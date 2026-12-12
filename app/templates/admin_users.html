@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}users · defter{% endblock %}
+{% block content %}
+  <h1>users</h1>
+  <div class="form-row"><a class="button quiet" href="{{ url_for('admin.new_admin') }}">new administrator</a></div>
+  <table>
+    <tr><th>user</th><th>role</th><th>status</th><th>registered</th><th>change status (a reason is required)</th></tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.display_name }} <span class="dim">@{{ u.username }}</span></td>
+      <td>{{ u.role }}</td>
+      <td>{% if u.status == 'suspended' %}<strong>suspended</strong>{% else %}active{% endif %}</td>
+      <td>{{ u.created_at | day }}</td>
+      <td>
+        {% if u.role != 'admin' %}
+        <form method="post" action="{{ url_for('admin.set_status', user_id=u.user_id) }}">{{ csrf() }}
+          <input type="hidden" name="status" value="{{ 'active' if u.status == 'suspended' else 'suspended' }}">
+          <input type="text" name="reason" placeholder="reason" maxlength="255" required aria-label="reason for {{ u.username }}">
+          <button type="submit" class="quiet">{{ 'reactivate' if u.status == 'suspended' else 'suspend' }}</button>
+        </form>
+        {% else %}<span class="dim">administrators can not be suspended</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

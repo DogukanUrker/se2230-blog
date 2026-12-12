@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}audit log · defter{% endblock %}
+{% block content %}
+  <h1>audit log</h1>
+  <p class="note">newest first. the rows are written by triggers; the application can only read this table.</p>
+  <table>
+    <tr><th>#</th><th>when</th><th>administrator</th><th>action</th><th>target</th><th>reason</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.log_id }}</td>
+      <td>{{ r.logged_at | minute }}</td>
+      <td>{{ r.admin_name or ('none, ' ~ r.db_user) }}</td>
+      <td>{{ r.action | lower | replace('_', ' ') }}</td>
+      <td>{{ r.target_name }}{% if r.post_id %} · post #{{ r.post_id }}{% endif %}{% if r.comment_no %} comment #{{ r.comment_no }}{% endif %}
+        {% if r.snapshot %}<br><span class="dim">{{ r.snapshot | truncate(70) }}</span>{% endif %}</td>
+      <td>{{ r.reason }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

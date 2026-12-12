@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}new administrator · defter{% endblock %}
+{% block content %}
+  <h1>new administrator</h1>
+  <form method="post" class="narrow">{{ csrf() }}
+    <label for="username">username (a-z, 0-9, _)</label>
+    <input type="text" id="username" name="username" value="{{ values.username or '' }}" maxlength="30" required>
+    <label for="display_name">display name</label>
+    <input type="text" id="display_name" name="display_name" value="{{ values.display_name or '' }}" maxlength="60" required>
+    <label for="email">email</label>
+    <input type="email" id="email" name="email" value="{{ values.email or '' }}" maxlength="120" required>
+    <label for="staff_title">staff title</label>
+    <input type="text" id="staff_title" name="staff_title" value="Moderator" maxlength="60" required>
+    <label for="password">password (at least 8 characters)</label>
+    <input type="password" id="password" name="password" minlength="8" required>
+    <div class="form-row"><button type="submit">create administrator</button></div>
+  </form>
+{% endblock %}
