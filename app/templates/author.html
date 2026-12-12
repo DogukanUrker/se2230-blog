@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ author.display_name }} · defter{% endblock %}
+{% block content %}
+  <h1>{{ author.display_name }}</h1>
+  <p class="note">@{{ author.username }} · author since {{ author.created_at | day }}{% if author.status == 'suspended' %} · suspended{% endif %}
+    {% if author.website_url %} · <a href="{{ author.website_url }}" rel="nofollow noopener">website</a>{% endif %}</p>
+  {% if author.bio %}<p>{{ author.bio }}</p>{% endif %}
+
+  <div class="stats">
+    <div><strong>{{ author.published_posts }}</strong>posts</div>
+    <div><strong>{{ author.followers }}</strong>followers</div>
+    <div><strong>{{ author.total_likes }}</strong>likes</div>
+    <div><strong>{{ author.total_comments }}</strong>comments</div>
+  </div>
+
+  {% if g.user and g.user.user_id != author.author_id %}
+    <form method="post" action="{{ url_for('social.follow', author_id=author.author_id) }}">{{ csrf() }}
+      <button type="submit" class="{{ 'quiet' if is_following else '' }}">{{ 'unfollow' if is_following else 'follow' }}</button>
+    </form>
+  {% elif not g.user %}
+    <p class="meta"><a href="{{ url_for('auth.login', next=request.path) }}">log in</a> to follow this author</p>
+  {% endif %}
+
+  <h2>published posts</h2>
+  <table>
+    <tr><th>title</th><th>category</th><th>published</th><th class="num">likes</th><th class="num">comments</th></tr>
+    {% for p in posts %}
+    <tr>
+      <td><a href="{{ url_for('posts.show', post_id=p.post_id) }}">{{ p.title }}</a></td>
+      <td>{{ p.category_name | lower }}</td>
+      <td>{{ p.published_at | day }}</td>
+      <td class="num">{{ p.like_count }}</td>
+      <td class="num">{{ p.comment_count }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="dim">no published posts.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}authors · defter{% endblock %}
+{% block content %}
+  <h1>authors</h1>
+  <p class="note">statistics from the view v_author_stats, most liked first</p>
+  <table>
+    <tr><th>author</th><th class="num">posts</th><th class="num">followers</th><th class="num">likes</th><th class="num">comments</th></tr>
+    {% for a in authors %}
+    <tr>
+      <td><a href="{{ url_for('stats.author', author_id=a.author_id) }}">{{ a.display_name }}</a> <span class="dim">@{{ a.username }}</span></td>
+      <td class="num">{{ a.published_posts }}</td>
+      <td class="num">{{ a.followers }}</td>
+      <td class="num">{{ a.total_likes }}</td>
+      <td class="num">{{ a.total_comments }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endblock %}
