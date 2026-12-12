@@ -1,0 +1,55 @@
+# Optional: the whole project in containers, with a freshly built database.
+#
+#   docker compose up -d --build    start MySQL 8 and the web application
+#   docker compose down             stop and throw the data away
+#
+# The MySQL data lives in memory (tmpfs), so every "down" + "up" gives a
+# clean database: the scripts sql/01 ... 05 run in order on every start.
+# That is what the demo needs. It takes about half a minute.
+#
+# Then open http://127.0.0.1:8000 . Settings (all optional, from the
+# environment or from a file named .env next to this file):
+#   BIND_ADDR            address the ports are published on   (default 127.0.0.1)
+#   APP_PORT             port of the web application          (default 8000)
+#   MYSQL_PORT           port of MySQL, for Workbench         (default 3306)
+#   MYSQL_ROOT_PASSWORD  root password of the container       (default root-demo-only)
+#   SECRET_KEY           signs the session cookie             (default: a demo value)
+name: se2230-blog
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-demo-only}
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${MYSQL_PORT:-3306}:3306"
+    tmpfs:
+      - /var/lib/mysql
+    volumes:
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_data.sql:/docker-entrypoint-initdb.d/02_data.sql:ro
+      - ./sql/03_queries.sql:/docker-entrypoint-initdb.d/03_queries.sql:ro
+      - ./sql/04_objects.sql:/docker-entrypoint-initdb.d/04_objects.sql:ro
+      - ./sql/05_roles.sql:/docker-entrypoint-initdb.d/05_roles.sql:ro
+    healthcheck:
+      # ready only when all five scripts have run: the limited user exists
+      # and can read a view over TCP
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u blog_app -p'BlogApp#2026' -e 'SELECT 1 FROM se2230_blog.v_post_overview LIMIT 1' > /dev/null 2>&1"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+
+  app:
+    build: ./app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: se2230_blog
+      DB_USER: blog_app            # the limited user from sql/05_roles.sql, never root
+      DB_PASSWORD: "BlogApp#2026"
+      SECRET_KEY: ${SECRET_KEY:-demo-only-secret-key-change-me}
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${APP_PORT:-8000}:8000"
