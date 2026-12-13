@@ -6,6 +6,9 @@ SE 2230 Database Systems, 2026–2027 Fall. Project 9.1 of Silberschatz, Chapter
 **Group members:** Doğukan Mete Ürker, 24070006082, Section 2.
 I work alone, with the instructor's written approval.
 
+**Live demo:** https://defter.dogukanurker.com (the accounts are listed under "Demo accounts" below;
+every sample account has the password `demo1234`).
+
 **MySQL version:** built and tested on MySQL 8.0.46. The scripts were also run on MySQL 8.4.13.
 They need 8.0.16 or later (CHECK constraints, roles, window functions, recursive CTEs).
 
@@ -86,8 +89,9 @@ on http://127.0.0.1:8000 (it waits until the database is ready). `docker compose
 `docker compose up -d` gives a freshly built database again in about half a minute. The root
 password of that container is `root-demo-only`. The ports are published on 127.0.0.1 only; the
 top of `docker-compose.yml` lists the settings (`BIND_ADDR`, `APP_PORT`, ...) for running it on a
-server. In the demo the same two containers run on my home server and I reach them over Tailscale,
-a private network, so nothing is open to the internet.
+server. The live demo is exactly these two containers on my home server. The web application is published
+at https://defter.dogukanurker.com through a Cloudflare Tunnel, so the server has no open port.
+MySQL is not public; I reach it over Tailscale, a private network.
 
 What the scripts create: 13 tables, 3 views, 1 procedure, 1 function, 7 triggers, 2 roles and
 2 users. Row counts after `02_data.sql`: user_account 60, reader 32, author 24, administrator 4,
