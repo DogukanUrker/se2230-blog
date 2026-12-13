@@ -1,0 +1,30 @@
+mysql> SELECT CURRENT_USER() AS logged_in_as, CURRENT_ROLE() AS active_role;
+
++--------------+---------------------+
+| logged_in_as | active_role         |
++--------------+---------------------+
+| blog_app@%   | `role_blog_app`@`%` |
++--------------+---------------------+
+1 row in set
+
+mysql> SELECT COUNT(*) AS audit_rows_readable FROM audit_log;
+
++---------------------+
+| audit_rows_readable |
++---------------------+
+|                  24 |
++---------------------+
+1 row in set
+
+mysql> DELETE FROM audit_log;
+
+ERROR 1142 (42000) at line 3: DELETE command denied to user 'blog_app'@'localhost' for table 'audit_log'
+mysql> UPDATE user_account SET password_hash = 'x' WHERE user_id = 60;
+
+ERROR 1143 (42000) at line 4: UPDATE command denied to user 'blog_app'@'localhost' for column 'password_hash' in table 'user_account'
+mysql> INSERT INTO post_comment (post_id, comment_no, user_id, body) VALUES (27, 99, 60, 'direct insert');
+
+ERROR 1142 (42000) at line 5: INSERT command denied to user 'blog_app'@'localhost' for table 'post_comment'
+mysql> DROP TABLE post_tag;
+
+ERROR 1142 (42000) at line 6: DROP command denied to user 'blog_app'@'localhost' for table 'post_tag'

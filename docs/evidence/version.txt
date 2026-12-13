@@ -1,0 +1,8 @@
+mysql> SELECT VERSION() AS mysql_version, @@character_set_database AS charset, @@collation_database AS collation;
+
++---------------+---------+--------------------+
+| mysql_version | charset | collation          |
++---------------+---------+--------------------+
+| 8.0.46        | utf8mb4 | utf8mb4_0900_ai_ci |
++---------------+---------+--------------------+
+1 row in set

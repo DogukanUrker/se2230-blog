@@ -1,0 +1,18 @@
+mysql> SET @app_user_id = 1, @app_reason = 'Off-topic comments';
+mysql> DELETE FROM post_comment WHERE post_id = 27 ORDER BY comment_no DESC;
+Query OK, 2 rows affected
+mysql> UPDATE user_account SET status = 'suspended' WHERE user_id = 60;
+mysql> SET @app_reason = 'Suspension was a mistake';
+mysql> UPDATE user_account SET status = 'active' WHERE user_id = 60;
+mysql> SELECT log_id, admin_id, action, target_user_id AS target, post_id, comment_no, reason, db_user
+    -> FROM audit_log ORDER BY log_id DESC LIMIT 4;
+
++--------+----------+-----------------+--------+---------+------------+--------------------------+----------------+
+| log_id | admin_id | action          | target | post_id | comment_no | reason                   | db_user        |
++--------+----------+-----------------+--------+---------+------------+--------------------------+----------------+
+|     28 |        1 | REACTIVATE_USER |     60 |    NULL |       NULL | Suspension was a mistake | root@localhost |
+|     27 |        1 | SUSPEND_USER    |     60 |    NULL |       NULL | Off-topic comments       | root@localhost |
+|     26 |        1 | REMOVE_COMMENT  |     29 |      27 |          1 | Off-topic comments       | root@localhost |
+|     25 |        1 | REMOVE_COMMENT  |      5 |      27 |          2 | Off-topic comments       | root@localhost |
++--------+----------+-----------------+--------+---------+------------+--------------------------+----------------+
+4 rows in set

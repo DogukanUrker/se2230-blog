@@ -1,0 +1,13 @@
+mysql> ---------------------------------------------------------------
+    -> SELECT 'sheet_author' AS table_name, COUNT(*) AS row_count FROM sheet_author UNION ALL SELECT 'sheet_category', COUNT(*) FROM sheet_category UNION ALL SELECT 'sheet_post', COUNT(*) FROM sheet_post UNION ALL SELECT 'sheet_comment', COUNT(*) FROM sheet_comment;
+
+ERROR 1064 (42000) at line 1: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-------------------------------------------------mysql> SELECT 'sheet_au' at line 1;
+SELECT (SELECT COUNT(*) FROM blog_sheet) AS flat_rows, (SELECT COUNT(*) FROM rejoined) AS rejoined_rows
+--------------
+
++-----------+---------------+
+| flat_rows | rejoined_rows |
++-----------+---------------+
+|        24 |            24 |
++-----------+---------------+
+1 row in set

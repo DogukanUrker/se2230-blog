@@ -1,0 +1,25 @@
+mysql> SELECT CURRENT_USER() AS logged_in_as, CURRENT_ROLE() AS active_role;
+
++----------------+-------------------------+
+| logged_in_as   | active_role             |
++----------------+-------------------------+
+| blog_analyst@% | `role_blog_analyst`@`%` |
++----------------+-------------------------+
+1 row in set
+
+mysql> SELECT author_id, display_name, total_likes FROM v_author_stats ORDER BY total_likes DESC LIMIT 2;
+
++-----------+---------------+-------------+
+| author_id | display_name  | total_likes |
++-----------+---------------+-------------+
+|         5 | Ayşe Yılmaz   |         124 |
+|         7 | Elif Kaya     |          66 |
++-----------+---------------+-------------+
+2 rows in set
+
+mysql> SELECT username, email, password_hash FROM user_account;
+
+ERROR 1142 (42000) at line 3: SELECT command denied to user 'blog_analyst'@'localhost' for table 'user_account'
+mysql> DELETE FROM post WHERE post_id = 1;
+
+ERROR 1142 (42000) at line 4: DELETE command denied to user 'blog_analyst'@'localhost' for table 'post'
